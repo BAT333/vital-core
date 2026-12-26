@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vital-core.local/schemas/agent-result.schema.json",
+  "title": "Agent Delegation Result Schema",
+  "description": "Envelope de dados retornado por subagentes ao Orchestrator via Delegation.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "fromAgent",
+    "toAgent",
+    "status",
+    "attempt",
+    "maxAttempts",
+    "summary",
+    "artifacts",
+    "completedChecks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "2.0.0"
+    },
+    "taskId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+    },
+    "fromAgent": {
+      "type": "string",
+      "enum": [
+        "Vital-Core Review & Architecture Orchestrator",
+        "Planner",
+        "Java & Spring Boot Architect Agent",
+        "Java Developer",
+        "Test Case Reviewer",
+        "Code Reviewer",
+        "Docs Agent"
+      ]
+    },
+    "toAgent": {
+      "type": "string",
+      "enum": [
+        "Vital-Core Review & Architecture Orchestrator",
+        "Planner",
+        "Java & Spring Boot Architect Agent",
+        "Java Developer",
+        "Test Case Reviewer",
+        "Code Reviewer",
+        "Docs Agent",
+        "HUMAN_INTERVENTION",
+        "DONE"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "READY_FOR_NEXT_STAGE",
+        "APPROVED",
+        "APPROVED_WITH_SUGGESTIONS",
+        "BLOCKED_BY_ERROR",
+        "ESCALATED_TO_HUMAN"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "maxAttempts": {
+      "type": "integer",
+      "const": 2
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "completedChecks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "errorReportPath": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(\\.github/)?erro/[a-zA-Z0-9_./-]+\\.md$"
+    }
+  },
+  "additionalProperties": false
+}

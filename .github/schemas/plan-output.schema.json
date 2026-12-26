@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vital-core.local/schemas/plan-output.schema.json",
+  "title": "Planner Output Schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "requestType",
+    "summary",
+    "targetLayers",
+    "requiresArchitectureReview",
+    "nextAgent",
+    "steps",
+    "acceptanceCriteria",
+    "risks",
+    "maxAttempts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "2.0.0"
+    },
+    "taskId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+    },
+    "requestType": {
+      "type": "string",
+      "enum": [
+        "FEATURE",
+        "BUGFIX",
+        "REFACTOR",
+        "ARCHITECTURE",
+        "TEST_ONLY",
+        "REVIEW_ONLY",
+        "DOCS_ONLY"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetLayers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "domain",
+          "application",
+          "ai",
+          "infrastructure.web",
+          "infrastructure.persistence",
+          "infrastructure.security",
+          "tests",
+          "docs"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "requiresArchitectureReview": {
+      "type": "boolean"
+    },
+    "nextAgent": {
+      "type": "string",
+      "enum": [
+        "Java & Spring Boot Architect Agent",
+        "Java Developer",
+        "Test Case Reviewer",
+        "Code Reviewer",
+        "Docs Agent"
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "order",
+          "action",
+          "ownerAgent",
+          "filesOrPackages"
+        ],
+        "properties": {
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ownerAgent": {
+            "type": "string",
+            "enum": [
+              "Java & Spring Boot Architect Agent",
+              "Java Developer",
+              "Test Case Reviewer",
+              "Code Reviewer",
+              "Docs Agent"
+            ]
+          },
+          "filesOrPackages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "acceptanceCriteria": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "maxAttempts": {
+      "type": "integer",
+      "const": 2
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "requiresArchitectureReview": {
+            "const": true
+          }
+        },
+        "required": [
+          "requiresArchitectureReview"
+        ]
+      },
+      "then": {
+        "properties": {
+          "nextAgent": {
+            "const": "Java & Spring Boot Architect Agent"
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

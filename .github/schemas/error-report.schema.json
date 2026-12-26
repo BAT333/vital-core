@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vital-core.local/schemas/error-report.schema.json",
+  "title": "Blocking Error Report Schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "taskId",
+    "fromAgent",
+    "stage",
+    "errorCode",
+    "status",
+    "attempt",
+    "maxAttempts",
+    "blocksProgression",
+    "summary",
+    "blockingIssues",
+    "recommendedFix",
+    "errorMarkdownPath"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "2.0.0"
+    },
+    "eventId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "taskId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+    },
+    "fromAgent": {
+      "type": "string",
+      "enum": [
+        "Java & Spring Boot Architect Agent",
+        "Java Developer",
+        "Test Case Reviewer",
+        "Code Reviewer",
+        "Docs Agent"
+      ]
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "PLANNING",
+        "ARCHITECTURE",
+        "DEVELOPMENT",
+        "TESTING",
+        "CODE_REVIEW",
+        "DOCUMENTATION"
+      ]
+    },
+    "errorCode": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "const": "ERROR"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "maxAttempts": {
+      "type": "integer",
+      "const": 2
+    },
+    "blocksProgression": {
+      "type": "boolean",
+      "const": true
+    },
+    "retryEligible": {
+      "type": "boolean"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "blockingIssues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "severity",
+          "location",
+          "description"
+        ],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "CRITICAL",
+              "MAJOR",
+              "MINOR"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "recommendedFix": {
+      "type": "string",
+      "minLength": 1
+    },
+    "errorMarkdownPath": {
+      "type": "string",
+      "pattern": "^(\\.github/)?erro/[a-zA-Z0-9_-]+\\.md$"
+    }
+  },
+  "additionalProperties": false
+}
