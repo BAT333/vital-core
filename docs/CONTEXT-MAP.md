@@ -13,7 +13,9 @@ Items without an implementation are explicitly marked as **planned**.
 | `com.vitalcore.infrastructure.web` | Implemented | REST controller and HTTP DTOs for the patient API | Business rules and direct repository access |
 | `com.vitalcore.infrastructure.web` | Implemented | REST controller and HTTP DTOs for the vital signs API | Business rules and direct repository access |
 | `com.vitalcore.infrastructure.web` | Implemented | REST controller and HTTP DTOs for the doctor API | Business rules and direct repository access |
+| `com.vitalcore.infrastructure.web` | Implemented | REST controller and HTTP DTOs for the consultation API | Business rules and direct repository access |
 | `com.vitalcore.infrastructure.persistence.model` | Implemented | JPA entities and persistence representations for patients, doctors, and vital signs | Domain state transitions and business rules |
+| `com.vitalcore.infrastructure.persistence.model` | Implemented | JPA entity and persistence representation for consultations | Domain state transitions and business rules |
 | `com.vitalcore.infrastructure.persistence.repository` | Implemented | Spring Data JPA ports and repository adapters with domain mapping | Domain state-transition rules |
 | `com.vitalcore.infrastructure.security` | Planned | Authenticated identity, roles, and framework security adapters | Domain calculation and clinical rules |
 | `com.vitalcore.infrastructure.config` | Implemented | Spring dependency injection and framework configuration | Business calculations |
@@ -28,33 +30,47 @@ Items without an implementation are explicitly marked as **planned**.
 | `com.vitalcore.domain.DoctorRepository` | Implemented; domain port for doctor persistence operations |
 | `com.vitalcore.domain.VitalSigns` | Implemented; vital signs assessment data |
 | `com.vitalcore.domain.VitalSignsRepository` | Implemented; domain port for vital signs persistence operations |
+| `com.vitalcore.domain.Consultation` | Implemented; mutable domain class with a UUID and `Patient`, `Doctor`, and `VitalSigns` references |
+| `com.vitalcore.domain.ConsultationRepository` | Implemented; domain port for consultation persistence operations |
 | `com.vitalcore.application.PatientService` | Implemented; application orchestration for patient operations |
 | `com.vitalcore.application.DoctorService` | Implemented; application orchestration for doctor operations |
 | `com.vitalcore.application.VitalSignsService` | Implemented; validates patient association and orchestrates vital signs operations |
+| `com.vitalcore.application.ConsultationService` | Implemented; resolves existing references, assigns a UUID, and orchestrates consultation persistence |
 | `com.vitalcore.infrastructure.persistence.model.PatientEntity` | Implemented; JPA model for patients |
 | `com.vitalcore.infrastructure.persistence.model.DoctorEntity` | Implemented; JPA model for doctors |
 | `com.vitalcore.infrastructure.persistence.model.VitalSignsEntity` | Implemented; JPA model for vital-sign assessments and symptoms |
+| `com.vitalcore.infrastructure.persistence.model.ConsultationEntity` | Implemented; JPA model with required patient, doctor, and vital-sign associations |
 | `com.vitalcore.infrastructure.persistence.repository.JpaPatientRepository` | Implemented; JPA adapter of `PatientRepository` |
 | `com.vitalcore.infrastructure.persistence.repository.JpaDoctorRepository` | Implemented; JPA adapter of `DoctorRepository` |
 | `com.vitalcore.infrastructure.persistence.repository.JpaVitalSignsRepository` | Implemented; JPA adapter of `VitalSignsRepository` |
+| `com.vitalcore.infrastructure.persistence.repository.JpaConsultationRepository` | Implemented; JPA adapter of `ConsultationRepository` |
 | `com.vitalcore.infrastructure.persistence.repository.SpringDataPatientRepository` | Implemented; Spring Data JPA repository for `PatientEntity` |
 | `com.vitalcore.infrastructure.persistence.repository.SpringDataDoctorRepository` | Implemented; Spring Data JPA repository for `DoctorEntity` |
 | `com.vitalcore.infrastructure.persistence.repository.SpringDataVitalSignsRepository` | Implemented; Spring Data JPA repository for `VitalSignsEntity` |
+| `com.vitalcore.infrastructure.persistence.repository.SpringDataConsultationRepository` | Implemented; Spring Data JPA repository for `ConsultationEntity` |
 | `com.vitalcore.infrastructure.web.PatientController` | Implemented; patient REST CRUD adapter |
 | `com.vitalcore.infrastructure.web.DoctorController` | Implemented; doctor REST CRUD adapter |
 | `com.vitalcore.infrastructure.web.VitalSignsController` | Implemented; vital signs REST adapter |
+| `com.vitalcore.infrastructure.web.ConsultationController` | Implemented; consultation REST adapter |
 | `com.vitalcore.infrastructure.web.PatientRequest` | Implemented; validated patient HTTP request DTO |
 | `com.vitalcore.infrastructure.web.PatientResponse` | Implemented; patient HTTP response DTO |
 | `com.vitalcore.infrastructure.web.DoctorRequest` | Implemented; validated doctor HTTP request DTO |
 | `com.vitalcore.infrastructure.web.DoctorResponse` | Implemented; doctor HTTP response DTO |
+| `com.vitalcore.infrastructure.web.ConsultationRequest` | Implemented; validated consultation HTTP request DTO |
+| `com.vitalcore.infrastructure.web.ConsultationResponse` | Implemented; consultation HTTP response DTO |
 | `com.vitalcore.infrastructure.config.PatientConfiguration` | Implemented; application and repository bean configuration |
 | `com.vitalcore.infrastructure.config.DoctorConfiguration` | Implemented; doctor application and repository bean configuration |
 | `com.vitalcore.infrastructure.config.VitalSignsConfiguration` | Implemented; vital signs application and repository bean configuration |
+| `com.vitalcore.infrastructure.config.ConsultationConfiguration` | Implemented; consultation application and repository bean configuration |
 | `com.vitalcore.infrastructure.config.OpenApiConfiguration` | Implemented; Springdoc/OpenAPI metadata |
 | `com.vitalcore.vital_core.VitalCoreApplication` | Implemented; Spring Boot application entry point |
 | `src/test/java/com/vitalcore/vital_core/VitalCoreApplicationTests.java` | Implemented; Spring application context test |
 
-The source tree implements JPA/H2 persistence adapters for patient, doctor, and vital-sign repository ports, application services, and REST controllers. It does not yet contain AI models or Spring security configuration.
+The source tree implements JPA/H2 persistence adapters for patient, doctor, vital-sign, and consultation repository ports, application services, and REST controllers. `Consultation` is now a mutable domain class with a UUID and non-null `Patient`, `Doctor`, and `VitalSigns` references. It does not validate correspondence between identifiers. The consultation flow resolves existing reference IDs, assigns a UUID, persists the consultation, and exposes create, find-by-ID, and list operations through `/api/consultations`.
+
+The implemented flow does not yet cover AI assessment or Spring security. AI models and authenticated identity/authorization remain planned.
+
+Known test-review gaps remain: explicit null/absent reference-ID cases are missing, and JPA tests do not assert complete persisted association/scalar mapping. These gaps are not represented as corrected.
 
 ## Dependency Flow
 

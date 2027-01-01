@@ -12,6 +12,7 @@ Implementado:
 
 - Aplicação Spring Boot com Java 25.
 - Entidades de domínio `Patient`, `Doctor` e `VitalSigns`.
+- Classe de domínio `Consultation`, com fluxo completo de aplicação, persistência JPA e API REST.
 - Ports de domínio `PatientRepository`, `DoctorRepository` e `VitalSignsRepository`.
 - Adaptadores Spring Data JPA para pacientes, médicos e sinais vitais.
 - Banco H2 em memória configurado pela aplicação.
@@ -138,3 +139,4 @@ planejados. Não são implementados neste momento.
 - [Repository de pacientes](docs/vital-core/patient/repository-docs.md)
 - [Service de pacientes](docs/vital-core/patient/service-docs.md)
 - [API de sinais vitais](docs/vital-core/vital-signs/vital-signs-docs.md)
+- [API e fluxo de consultas](docs/vital-core/consultation/consultation-docs.md)
