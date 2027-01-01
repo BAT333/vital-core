@@ -1,0 +1,15 @@
+{
+    "mcpServers": {
+        "mcp-java-puro": {
+            "type": "stdio",
+            "command": "java",
+            "args": [
+                "-jar",
+                "/home/rafael-alves/Documentos/AI-Studies/mcp-java-puro/target/mcp-java-puro-1.0-SNAPSHOT.jar"
+            ],
+            "tools": [
+                "*"
+            ]
+        }
+    }
+}
